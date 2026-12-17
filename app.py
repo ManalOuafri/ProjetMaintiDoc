@@ -15,7 +15,7 @@ import streamlit as st
 
 from maintidoc.config import settings
 
-st.set_page_config(page_title="MaintiDoc", page_icon="🛠️", layout="wide")
+st.set_page_config(page_title="MaintiDoc", page_icon="", layout="wide")
 
 
 # ------------------------------------------------------------ helpers
@@ -62,6 +62,9 @@ def render_sources(hits, images=None):
         for h in tables:
             st.markdown(f"**{h.citation}** · score {h.score:.2f}")
             st.markdown(h.text)
+        for h in (x for x in uniq if x.type == "image"):
+            st.markdown(f"**{h.citation}** · score {h.score:.2f}")
+            st.caption(h.text[:600] + ("…" if len(h.text) > 600 else ""))
     if figs:
         cols = st.columns(min(len(figs), 3))
         for col, h in zip(cols * 3, figs[:6]):
@@ -70,8 +73,7 @@ def render_sources(hits, images=None):
 
 
 # ------------------------------------------------------------ sidebar
-st.sidebar.title("🛠️ MaintiDoc")
-st.sidebar.caption("Partie I — RAG multimodal agentique")
+st.sidebar.title("• MaintiDoc")
 
 uploaded = st.sidebar.file_uploader("Charger un PDF technique", type=["pdf"])
 if uploaded and st.sidebar.button("Indexer le document", type="primary", use_container_width=True):
